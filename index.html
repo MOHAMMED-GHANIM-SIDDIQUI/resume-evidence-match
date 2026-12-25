@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-repo="resume-evidence-match">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume evidence match</title>
+<meta name="description" content="Four people, one job. Every point in the score is tied to a line in the resume. Edit the resume and watch the threads move.">
+<meta property="og:title" content="Resume evidence match">
+<meta property="og:description" content="Every point in the score is tied to a line in the resume.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohammed-ghanim-siddiqui.github.io/resume-evidence-match/">
+<meta property="og:image" content="https://mohammed-ghanim-siddiqui.github.io/resume-evidence-match/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="preload" href="site/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site/base.css">
+<link rel="stylesheet" href="site/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><b>Resume evidence match</b><a href="https://github.com/MOHAMMED-GHANIM-SIDDIQUI/resume-evidence-match">Code on GitHub</a></header>
+<main>
+<section class="intro">
+  <h1>Every score shows its proof</h1>
+  <p class="lead">Four people applied to run a glass-cutting machine. Keyword software gives all of them 100. Follow the threads to see who has really done the work.</p>
+  <div class="people" id="people" role="group" aria-label="Candidate"></div>
+  <div class="desk" id="desk">
+    <svg class="wires" id="wires" aria-hidden="true"></svg>
+    <div class="left"><p class="hint" id="hint">Edit the resume. The score follows as you type.</p>
+      <div class="paper"><div class="back" id="back" aria-hidden="true"></div><textarea id="text" spellcheck="false" aria-label="Resume text"></textarea></div></div>
+    <div class="right">
+      <div class="scores"><div><span>Evidence</span><strong id="score"></strong></div><div class="dim"><span>Keyword software</span><strong id="naive"></strong></div><p id="say" aria-live="polite"></p></div>
+      <ol id="needs" class="needs"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="human">
+  <div>
+    <h2>A person makes the call</h2>
+    <p class="lead">The score only suggests. You can go against it, and then it asks you why. Both are kept, so the decision can be explained later.</p>
+  </div>
+  <form class="pane" id="decide">
+    <p class="suggest" id="suggest"></p>
+    <div class="opts" role="group" aria-label="Decision"><button type="button" data-d="shortlist">Shortlist</button><button type="button" data-d="hold">Hold</button><button type="button" data-d="reject">Not this time</button></div>
+    <label>Your name<input id="by" autocomplete="name" maxlength="40"></label>
+    <label>Reason<input id="why" maxlength="90" placeholder="Needed if you disagree"></label>
+    <button class="go">Save the decision</button>
+    <p id="saved" aria-live="polite"></p>
+  </form>
+</section>
+
+<section>
+  <h2>What it will not do</h2>
+  <div class="how">
+    <div><h3>Count keywords</h3><p>"Skills: CNC, glass, drawing" earns less than one sentence about using them.</p></div>
+    <div><h3>Look at who you are</h3><p>Lines with age, gender, religion, address or family details are struck out before scoring. A test proves they change nothing.</p></div>
+    <div><h3>Mark down your English</h3><p>"CNC machine chalata hu" counts exactly as much as "operated a CNC machine".</p></div>
+    <div><h3>Decide in secret</h3><p>These are written rules, not a model. Anyone can read them, argue with them and change them.</p></div>
+  </div>
+</section>
+</main>
+</div>
+<script type="module" src="site/app.js"></script>
+<script type="module" src="site/series.js"></script>
+</body>
+</html>
