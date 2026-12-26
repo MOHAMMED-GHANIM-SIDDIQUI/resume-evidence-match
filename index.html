@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Resume evidence match</title>
-<meta name="description" content="Four people, one job. Every point in the score is tied to a line in the resume. Edit the resume and watch the threads move.">
-<meta property="og:title" content="Resume evidence match">
-<meta property="og:description" content="Every point in the score is tied to a line in the resume.">
+<title>Resume Evidence Match</title>
+<meta name="description" content="Compares a resume with a job description and links each point in the score to a line in the resume.">
+<meta property="og:title" content="Resume Evidence Match">
+<meta property="og:description" content="Links each point in the score to a line in the resume.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mohammed-ghanim-siddiqui.github.io/resume-evidence-match/">
 <meta property="og:image" content="https://mohammed-ghanim-siddiqui.github.io/resume-evidence-match/images/share.png">
@@ -18,18 +18,18 @@
 </head>
 <body>
 <div class="wrap">
-<header class="top"><b>Resume evidence match</b><a href="https://github.com/MOHAMMED-GHANIM-SIDDIQUI/resume-evidence-match">Code on GitHub</a></header>
+<header class="top"><b>Resume Evidence Match</b><a href="https://github.com/MOHAMMED-GHANIM-SIDDIQUI/resume-evidence-match">Code on GitHub</a></header>
 <main>
 <section class="intro">
-  <h1>Every score shows its proof</h1>
-  <p class="lead">Four people applied to run a glass-cutting machine. Keyword software gives all of them 100. Follow the threads to see who has really done the work.</p>
+  <h1>Resume matching with evidence</h1>
+  <p class="lead">Four sample candidates have applied to operate a glass-cutting machine. A keyword search gives all four the same score of 100. This tool looks at how each skill is described and links every point to a line in the resume.</p>
   <div class="people" id="people" role="group" aria-label="Candidate"></div>
   <div class="desk" id="desk">
     <svg class="wires" id="wires" aria-hidden="true"></svg>
-    <div class="left"><p class="hint" id="hint">Edit the resume. The score follows as you type.</p>
+    <div class="left"><p class="hint" id="hint">The resume can be edited. The score updates as you type.</p>
       <div class="paper"><div class="back" id="back" aria-hidden="true"></div><textarea id="text" spellcheck="false" aria-label="Resume text"></textarea></div></div>
     <div class="right">
-      <div class="scores"><div><span>Evidence</span><strong id="score"></strong></div><div class="dim"><span>Keyword software</span><strong id="naive"></strong></div><p id="say" aria-live="polite"></p></div>
+      <div class="scores"><div><span>Evidence</span><strong id="score"></strong></div><div class="dim"><span>Keyword match</span><strong id="naive"></strong></div><p id="say" aria-live="polite"></p></div>
       <ol id="needs" class="needs"></ol>
     </div>
   </div>
@@ -37,12 +37,12 @@
 
 <section class="human">
   <div>
-    <h2>A person makes the call</h2>
-    <p class="lead">The score only suggests. You can go against it, and then it asks you why. Both are kept, so the decision can be explained later.</p>
+    <h2>Decision by a person</h2>
+    <p class="lead">The score is a suggestion. If the reviewer disagrees, they add a reason, and both are saved so the decision can be explained later.</p>
   </div>
   <form class="pane" id="decide">
     <p class="suggest" id="suggest"></p>
-    <div class="opts" role="group" aria-label="Decision"><button type="button" data-d="shortlist">Shortlist</button><button type="button" data-d="hold">Hold</button><button type="button" data-d="reject">Not this time</button></div>
+    <div class="opts" role="group" aria-label="Decision"><button type="button" data-d="shortlist">Shortlist</button><button type="button" data-d="hold">Hold</button><button type="button" data-d="reject">Not selected</button></div>
     <label>Your name<input id="by" autocomplete="name" maxlength="40"></label>
     <label>Reason<input id="why" maxlength="90" placeholder="Needed if you disagree"></label>
     <button class="go">Save the decision</button>
@@ -51,12 +51,12 @@
 </section>
 
 <section>
-  <h2>What it will not do</h2>
+  <h2>Scoring rules</h2>
   <div class="how">
-    <div><h3>Count keywords</h3><p>"Skills: CNC, glass, drawing" earns less than one sentence about using them.</p></div>
-    <div><h3>Look at who you are</h3><p>Lines with age, gender, religion, address or family details are struck out before scoring. A test proves they change nothing.</p></div>
-    <div><h3>Mark down your English</h3><p>"CNC machine chalata hu" counts exactly as much as "operated a CNC machine".</p></div>
-    <div><h3>Decide in secret</h3><p>These are written rules, not a model. Anyone can read them, argue with them and change them.</p></div>
+    <div><h3>Context over keywords</h3><p>A skill that is only listed scores lower than one described in actual work.</p></div>
+    <div><h3>Personal details are removed</h3><p>Lines with age, gender, religion, address or family details are removed before scoring. A test confirms that they do not affect the result.</p></div>
+    <div><h3>Hinglish is supported</h3><p>"CNC machine chalata hu" receives the same score as "operated a CNC machine".</p></div>
+    <div><h3>Written rules</h3><p>Scoring uses written rules instead of a model, so the logic can be read and changed.</p></div>
   </div>
 </section>
 </main>

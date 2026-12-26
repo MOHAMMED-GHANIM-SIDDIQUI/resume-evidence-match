@@ -1,48 +1,46 @@
-<a href="https://mohammed-ghanim-siddiqui.github.io/resume-evidence-match/"><picture><source media="(prefers-color-scheme: dark)" srcset="images/header-dark.svg"><img src="images/header-light.svg" width="100%" alt="Resume evidence match: every score shows its proof"></picture></a>
+<a href="https://mohammed-ghanim-siddiqui.github.io/resume-evidence-match/"><picture><source media="(prefers-color-scheme: dark)" srcset="images/header-dark.svg"><img src="images/header-light.svg" width="100%" alt="Resume Evidence Match. Matches resumes to a job and shows the supporting lines."></picture></a>
 
-Compares a resume with a job and ties every point to a line in the resume. Keyword software gives all four people here 100. Follow the threads to see who has really done the work.
+Compares a resume with a job description and links every point in the score to a line in the resume. The four sample candidates all get 100 from a keyword search, but their actual experience is different.
 
-**[Open the live page](https://mohammed-ghanim-siddiqui.github.io/resume-evidence-match/)** &nbsp; [![Tests](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/resume-evidence-match/actions/workflows/tests.yml/badge.svg)](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/resume-evidence-match/actions/workflows/tests.yml)
+**[Live demo](https://mohammed-ghanim-siddiqui.github.io/resume-evidence-match/)** &nbsp; [![Tests](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/resume-evidence-match/actions/workflows/tests.yml/badge.svg)](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/resume-evidence-match/actions/workflows/tests.yml)
 
-<a href="https://mohammed-ghanim-siddiqui.github.io/resume-evidence-match/"><picture><source media="(prefers-color-scheme: dark)" srcset="images/demo-dark.gif"><img src="images/demo.gif" width="100%" alt="Threads connect each job requirement to the resume line that proves it"></picture></a>
+<a href="https://mohammed-ghanim-siddiqui.github.io/resume-evidence-match/"><picture><source media="(prefers-color-scheme: dark)" srcset="images/demo-dark.gif"><img src="images/demo.gif" width="100%" alt="Lines connect each job requirement to the part of the resume that supports it"></picture></a>
 
-## The trouble with keywords
+## Comparison with keyword matching
 
-| Person | What the resume says | Keyword software | Evidence |
+| Candidate | Resume | Keyword match | This tool |
 | --- | --- | --- | --- |
-| Meera | Operated the machine for six years, in plain words | 100 | **87** |
-| Rohit | A skills list with every right word, and seven years in accounts | 100 | **37** |
-| Salim | The same job, written in Hinglish | 100 | **100** |
-| Anu | A helper who wants to learn | 100 | **47** |
+| Meera | Six years operating the machine, described in simple words | 100 | **87** |
+| Rohit | All the keywords in a skills list, with seven years in accounts | 100 | **37** |
+| Salim | The same work experience, written in Hinglish | 100 | **100** |
+| Anu | A helper who wants to learn the machine | 100 | **47** |
 
-Keyword counting cannot tell them apart. Reading the sentence around the word can.
-
-## How it scores
+## How the score is calculated
 
 ```mermaid
 flowchart LR
-    A[Resume] --> B[Strike out private details]
-    B --> C[Find each need in the text]
-    C --> D[Read the sentence: did it, helped, listed, wants to]
+    A[Resume] --> B[Remove personal details]
+    B --> C[Find each requirement]
+    C --> D[Read the sentence for context]
     D --> E[Check the years]
-    E --> F[Score, with the line that proves it]
-    F --> G[A person decides]
+    E --> F[Score with evidence]
+    F --> G[Reviewer decides]
 ```
 
-| The sentence says | Example | Strength |
+| Description in the resume | Example | Weight |
 | --- | --- | --- |
-| Did it | "Operated the CNC machine", "machine chalata hu" | 100% |
-| Helped | "Assisted the CNC operator" | 55% |
-| Only named it | "Skills: CNC, glass, drawing" | 40% |
-| Wants to | "Keen to learn CNC" | 20% |
-| Has not | "No experience with CNC" | 0% |
+| Did the work | "Operated the CNC machine", "machine chalata hu" | 100% |
+| Assisted | "Assisted the CNC operator" | 55% |
+| Listed only | "Skills: CNC, glass, drawing" | 40% |
+| Interested | "Keen to learn CNC" | 20% |
+| No experience | "No experience with CNC" | 0% |
 
-## What it will not do
+## Design choices
 
-- **Use private details.** Lines with age, gender, religion, address or family details are struck out first. A test proves they change nothing.
-- **Mark down your English.** Hinglish counts the same.
-- **Decide.** It suggests. A person saves the decision with their name, and gives a reason if they disagree.
-- **Hide behind a model.** These are written rules that anyone can read and argue with.
+- **Personal details are removed.** Lines with age, gender, religion, address or family details are taken out first, and a test confirms that they do not affect the score.
+- **Hinglish is supported** and scored in the same way as English.
+- **The final decision is made by a person.** The reviewer's name is saved, and a reason is required if they disagree with the suggestion.
+- **Scoring uses written rules** instead of a model, so the logic can be reviewed and changed.
 
 ```js
 import { match, decide } from "./src/match.js";
@@ -54,38 +52,38 @@ result.results[0].evidence.line;   // where in the resume it says so
 decide(result, { decision: "shortlist", by: "Asha", reason: "Strong shop floor visit" });
 ```
 
-## Run it
+## Running it
 
-You need Node 20 or later. There is nothing to install.
+Requires Node 20 or later. There are no packages to install.
 
 ```bash
 npm test        # 11 tests
 npm run demo    # all four people, with the evidence
 ```
 
-## Where it came from
+## Related work
 
-The hiring desk I built for a factory works on the same principle. On 38 made-up resumes that I had not used for tuning, its first suggestion was right on 29. The version before it managed 14. This is a fresh, smaller version with its own rules, and it has not been through that test.
+The resume screening tool I built for Birkan follows the same approach. On 38 sample resumes that were not used for tuning, its first suggestion was correct for 29, compared with 14 for the earlier version. This repository is a smaller, separate version with its own rules and has not been through that test.
 
-## Limits
+## Limitations
 
-- It knows the phrases you give it for each need, not every way of saying them.
-- The strengths in the table are a judgement. Change them to suit your work.
-- It has only been tried on made-up resumes. Test it on real ones, with consent, before you rely on it.
-- A low score means "not shown", never "not able".
+- It only recognises the phrases defined for each requirement.
+- The weights in the table are based on judgement and can be adjusted.
+- It has been tested on sample resumes only. It should be tested on real resumes, with consent, before being used.
+- A low score means the experience is not shown in the resume. It does not mean the person cannot do the job.
 
-## More from this series
+## Other projects
 
-I am the only engineer on a glass and solar manufacturer's AI and automation work. Their code is private, so I rebuilt the ideas that mattered most as small public projects, with AI coding agents and made-up data.
+I am the only engineer on the Birkan Engineering project, for a glass and solar manufacturer. The company's code is private, so I have rebuilt some of the main ideas as small public projects with sample data. They were developed with AI coding agents.
 
-| Project | What it shows | Live |
+| Project | Description | Demo |
 | --- | --- | --- |
-| [Glass cut planner](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/glass-cut-planner) | Cut an order with less waste | [Open](https://mohammed-ghanim-siddiqui.github.io/glass-cut-planner/) |
-| [Gate ledger](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/gate-ledger) | Attendance on a broken network | [Open](https://mohammed-ghanim-siddiqui.github.io/gate-ledger/) |
-| [WhatsApp sender guard](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/whatsapp-sender-guard) | Never message anyone twice | [Open](https://mohammed-ghanim-siddiqui.github.io/whatsapp-sender-guard/) |
-| [Order intake AI](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/order-intake-ai) | Every value traced to its source | [Open](https://mohammed-ghanim-siddiqui.github.io/order-intake-ai/) |
-| [Solar gap finder](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/solar-gap-finder) | A missing reading is not zero | [Open](https://mohammed-ghanim-siddiqui.github.io/solar-gap-finder/) |
-| [Lead audit desk](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/lead-audit-desk) | 60,000 leads, checked in seconds | [Open](https://mohammed-ghanim-siddiqui.github.io/lead-audit-desk/) |
-| [Safe publish](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/safe-publish) | No half-finished releases | [Open](https://mohammed-ghanim-siddiqui.github.io/safe-publish/) |
+| [Glass Cut Planner](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/glass-cut-planner) | Cutting plans for glass orders | [Open](https://mohammed-ghanim-siddiqui.github.io/glass-cut-planner/) |
+| [Gate Ledger](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/gate-ledger) | Offline attendance tracking | [Open](https://mohammed-ghanim-siddiqui.github.io/gate-ledger/) |
+| [WhatsApp Sender Guard](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/whatsapp-sender-guard) | Prevents duplicate messages | [Open](https://mohammed-ghanim-siddiqui.github.io/whatsapp-sender-guard/) |
+| [Order Intake AI](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/order-intake-ai) | Order extraction with source checking | [Open](https://mohammed-ghanim-siddiqui.github.io/order-intake-ai/) |
+| [Solar Gap Finder](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/solar-gap-finder) | Separates plant faults from missing readings | [Open](https://mohammed-ghanim-siddiqui.github.io/solar-gap-finder/) |
+| [Lead Audit Desk](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/lead-audit-desk) | Follow-up audit for sales leads | [Open](https://mohammed-ghanim-siddiqui.github.io/lead-audit-desk/) |
+| [Safe Publish](https://github.com/MOHAMMED-GHANIM-SIDDIQUI/safe-publish) | Website publishing with rollback | [Open](https://mohammed-ghanim-siddiqui.github.io/safe-publish/) |
 
-[Mohammed Ghanim Siddiqui](https://github.com/MOHAMMED-GHANIM-SIDDIQUI), forward deployed AI engineer. [MIT licence](LICENSE).
+[Mohammed Ghanim Siddiqui](https://github.com/MOHAMMED-GHANIM-SIDDIQUI) | [Portfolio](https://mohammed-ghanim-siddiqui.github.io/) | [MIT licence](LICENSE)

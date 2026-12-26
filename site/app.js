@@ -39,9 +39,9 @@ function show(animate = false) {
   $("naive").textContent = naive;
   const listed = result.results.filter((r) => ["listed", "wish"].includes(r.evidence?.kind)).length;
   $("say").textContent = {
-    shortlist: "Clear evidence of doing the work. Suggest a shortlist.",
-    hold: "Close to it. Suggest a hold, and a conversation.",
-    "not enough shown": listed >= 3 ? "The words are there, the work is not. Most of it comes from one skills list." : "Not enough shown yet. That is not the same as not able.",
+    shortlist: "The resume describes relevant work. Suggested: shortlist.",
+    hold: "Partly relevant experience. Suggested: hold and speak to the candidate.",
+    "not enough shown": listed >= 3 ? "The skills are listed, but the resume does not describe using them." : "The resume does not show enough relevant experience yet.",
   }[result.suggestion];
   if (!$("needs").children.length) $("needs").innerHTML = JOB.needs.map((n) => `<li><b>${n.name}<em>${n.must ? "Must have" : ""}${n.years ? `, ${n.years} years` : ""}</em></b><i></i><span></span><small></small></li>`).join("");
   result.results.forEach((r, i) => {
@@ -95,7 +95,7 @@ $("decide").onsubmit = (e) => {
   e.preventDefault();
   try {
     const d = decide(result, { decision: choice, by: $("by").value, reason: $("why").value });
-    $("saved").textContent = `Saved: ${{ shortlist: "shortlist", hold: "hold", reject: "not this time" }[d.decision]}, by ${d.by}. The suggestion was ${d.suggested}, with a score of ${d.score}.`;
+    $("saved").textContent = `Saved: ${{ shortlist: "shortlist", hold: "hold", reject: "not selected" }[d.decision]}, by ${d.by}. The suggestion was ${d.suggested}, with a score of ${d.score}.`;
   } catch (error) {
     $("saved").textContent = error.message;
   }

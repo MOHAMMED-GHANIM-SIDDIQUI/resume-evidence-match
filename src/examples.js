@@ -14,7 +14,7 @@ export const JOB = {
 export const PEOPLE = [
   {
     name: "Meera",
-    note: "Plain words, real work",
+    note: "Relevant experience",
     resume: `Name: Meera
 Age: 34
 
@@ -28,7 +28,7 @@ School: ITI, fitter trade`,
   },
   {
     name: "Rohit",
-    note: "All the right keywords",
+    note: "Keywords only",
     resume: `Name: Rohit
 Gender: Male
 
@@ -52,7 +52,7 @@ Safety training 2023 me kiya.`,
   },
   {
     name: "Anu",
-    note: "A helper on the way up",
+    note: "Junior helper",
     resume: `Name: Anu
 Date of birth: 2003
 
